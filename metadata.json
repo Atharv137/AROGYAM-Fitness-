@@ -1,0 +1,7 @@
+{
+  "name": "Arogyam",
+  "description": "An all-in-one AI-powered health and wellness platform integrating personalized workouts, diet planning, meditation, and BMI tracking.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
