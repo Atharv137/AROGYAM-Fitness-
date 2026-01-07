@@ -20,7 +20,7 @@ const Profile: React.FC<ProfileProps> = ({ profile, onSave }) => {
 
   const InfoRow = ({ icon: Icon, label, value, field, type = "text", options = [] }: any) => (
     <div className="flex flex-col space-y-2">
-      <div className="flex items-center gap-2 text-slate-500">
+      <div className="flex items-center gap-2 text-slate-400">
         <Icon className="w-3.5 h-3.5" />
         <span className="text-[10px] font-black uppercase tracking-[0.2em]">{label}</span>
       </div>
@@ -29,7 +29,7 @@ const Profile: React.FC<ProfileProps> = ({ profile, onSave }) => {
           <select
             value={(formData as any)[field]}
             onChange={(e) => setFormData({ ...formData, [field]: e.target.value })}
-            className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-sm text-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none transition-all"
+            className="w-full bg-white border border-slate-200 rounded-xl py-3 px-4 text-sm text-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none transition-all"
           >
             {options.map((opt: string) => <option key={opt}>{opt}</option>)}
           </select>
@@ -38,11 +38,11 @@ const Profile: React.FC<ProfileProps> = ({ profile, onSave }) => {
             type={type}
             value={(formData as any)[field]}
             onChange={(e) => setFormData({ ...formData, [field]: type === "number" ? parseFloat(e.target.value) : e.target.value })}
-            className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-sm text-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none transition-all"
+            className="w-full bg-white border border-slate-200 rounded-xl py-3 px-4 text-sm text-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none transition-all"
           />
         )
       ) : (
-        <p className="text-slate-100 font-black text-lg tracking-tight">{value}</p>
+        <p className="text-slate-900 font-black text-lg tracking-tight">{value}</p>
       )}
     </div>
   );
@@ -51,15 +51,15 @@ const Profile: React.FC<ProfileProps> = ({ profile, onSave }) => {
     <div className="max-w-5xl mx-auto animate-in slide-in-from-bottom duration-500 pb-20">
       <div className="flex justify-between items-center mb-12">
         <div>
-          <h2 className="text-5xl font-black text-slate-100 tracking-tighter">Your Profile</h2>
+          <h2 className="text-5xl font-black text-slate-900 tracking-tighter">Your Profile</h2>
           <p className="text-slate-500 mt-2 font-medium">Authentication and biological baseline parameters.</p>
         </div>
         <button
           onClick={() => isEditing ? handleSubmit({ preventDefault: () => {} } as any) : setIsEditing(true)}
-          className={`flex items-center gap-3 px-8 py-4 rounded-2xl font-black uppercase tracking-widest text-xs transition-all shadow-2xl ${
+          className={`flex items-center gap-3 px-8 py-4 rounded-2xl font-black uppercase tracking-widest text-xs transition-all shadow-md ${
             isEditing 
-              ? 'bg-emerald-600 text-slate-950 shadow-emerald-900/40 hover:bg-emerald-500' 
-              : 'bg-slate-900 text-slate-100 border border-slate-800 hover:bg-slate-800'
+              ? 'bg-emerald-600 text-white shadow-emerald-100 hover:bg-emerald-700' 
+              : 'bg-white text-slate-900 border border-slate-200 hover:bg-slate-50'
           }`}
         >
           {isEditing ? <><Save className="w-4 h-4" /> Save Sequence</> : <><Edit2 className="w-4 h-4" /> Modify Profile</>}
@@ -68,41 +68,41 @@ const Profile: React.FC<ProfileProps> = ({ profile, onSave }) => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
         <div className="space-y-8">
-          <div className="bg-slate-900 rounded-[3rem] border border-slate-800 p-12 shadow-3xl flex flex-col items-center text-center relative overflow-hidden">
+          <div className="bg-white rounded-[3rem] border border-slate-200 p-12 shadow-sm flex flex-col items-center text-center relative overflow-hidden">
             <div className="relative mb-8 z-10">
-              <div className="w-40 h-40 bg-slate-950 border border-slate-800 rounded-[2.5rem] flex items-center justify-center shadow-inner">
-                <User className="w-20 h-20 text-emerald-500/80" />
+              <div className="w-40 h-40 bg-slate-50 border border-slate-100 rounded-[2.5rem] flex items-center justify-center shadow-inner">
+                <User className="w-20 h-20 text-emerald-600/80" />
               </div>
-              <button className="absolute -bottom-2 -right-2 p-3 bg-emerald-600 text-slate-950 rounded-2xl shadow-2xl hover:scale-110 transition-transform border-4 border-slate-900">
+              <button className="absolute -bottom-2 -right-2 p-3 bg-emerald-600 text-white rounded-2xl shadow-lg hover:scale-110 transition-transform border-4 border-white">
                 <Camera className="w-5 h-5" />
               </button>
             </div>
             <div className="relative z-10">
-              <h3 className="text-3xl font-black text-slate-100 tracking-tight">{profile.name}</h3>
-              <p className="text-slate-500 font-bold mb-8 uppercase tracking-widest text-xs mt-2">{profile.email}</p>
-              <div className="flex items-center gap-3 bg-emerald-500/10 text-emerald-400 px-6 py-3 rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] border border-emerald-500/20 shadow-lg shadow-black/20">
+              <h3 className="text-3xl font-black text-slate-900 tracking-tight">{profile.name}</h3>
+              <p className="text-slate-400 font-bold mb-8 uppercase tracking-widest text-xs mt-2">{profile.email}</p>
+              <div className="flex items-center gap-3 bg-emerald-50 text-emerald-700 px-6 py-3 rounded-2xl text-[10px] font-black uppercase tracking-[0.3em] border border-emerald-100 shadow-sm">
                 <Shield className="w-4 h-4" /> {profile.subscription} Account
               </div>
             </div>
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.05)_0%,_transparent_60%)] pointer-events-none"></div>
           </div>
 
-          <div className="bg-slate-900 rounded-[3rem] p-10 text-white relative overflow-hidden border border-slate-800 shadow-2xl">
+          <div className="bg-white rounded-[3rem] p-10 text-slate-900 relative overflow-hidden border border-slate-200 shadow-sm">
              <div className="relative z-10">
-                <h4 className="font-black text-emerald-400 mb-2 uppercase tracking-[0.4em] text-[10px]">Optimization Score</h4>
-                <div className="text-5xl font-black mb-6 tracking-tighter">84%</div>
-                <div className="w-full bg-slate-950 border border-slate-800 h-3 rounded-full mb-8 overflow-hidden">
-                  <div className="bg-emerald-500 h-full w-[84%] rounded-full shadow-[0_0_15px_rgba(16,185,129,0.5)]"></div>
+                <h4 className="font-black text-emerald-600 mb-2 uppercase tracking-[0.4em] text-[10px]">Optimization Score</h4>
+                <div className="text-5xl font-black mb-6 tracking-tighter text-slate-900">84%</div>
+                <div className="w-full bg-slate-100 border border-slate-200 h-3 rounded-full mb-8 overflow-hidden">
+                  <div className="bg-emerald-500 h-full w-[84%] rounded-full shadow-sm shadow-emerald-200"></div>
                 </div>
-                <p className="text-xs text-slate-500 leading-relaxed font-medium">Neural processing of current metrics indicates a 12% baseline improvement this cycle.</p>
+                <p className="text-xs text-slate-400 leading-relaxed font-medium">Neural processing of current metrics indicates a 12% baseline improvement this cycle.</p>
              </div>
-             <div className="absolute -right-16 -bottom-16 w-56 h-56 bg-emerald-500/5 rounded-full blur-[60px]"></div>
+             <div className="absolute -right-16 -bottom-16 w-56 h-56 bg-emerald-50 rounded-full blur-[60px]"></div>
           </div>
         </div>
 
         <div className="lg:col-span-2 space-y-10">
-          <div className="bg-slate-900 rounded-[3rem] border border-slate-800 p-12 shadow-3xl">
-            <h3 className="text-2xl font-black text-slate-100 mb-10 border-b border-slate-800/50 pb-6 flex items-center gap-3">
+          <div className="bg-white rounded-[3rem] border border-slate-200 p-12 shadow-sm">
+            <h3 className="text-2xl font-black text-slate-900 mb-10 border-b border-slate-100 pb-6 flex items-center gap-3">
               <div className="w-2 h-2 bg-emerald-500 rounded-full"></div> Biometric Attributes
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
@@ -115,8 +115,8 @@ const Profile: React.FC<ProfileProps> = ({ profile, onSave }) => {
             </div>
           </div>
 
-          <div className="bg-slate-900 rounded-[3rem] border border-slate-800 p-12 shadow-3xl">
-            <h3 className="text-2xl font-black text-slate-100 mb-10 border-b border-slate-800/50 pb-6 flex items-center gap-3">
+          <div className="bg-white rounded-[3rem] border border-slate-200 p-12 shadow-sm">
+            <h3 className="text-2xl font-black text-slate-900 mb-10 border-b border-slate-100 pb-6 flex items-center gap-3">
               <div className="w-2 h-2 bg-emerald-500 rounded-full"></div> Optimization Protocols
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
@@ -138,13 +138,13 @@ const Profile: React.FC<ProfileProps> = ({ profile, onSave }) => {
           </div>
 
           <div className="grid grid-cols-2 gap-8">
-             <div className="bg-slate-950 border border-slate-800 p-8 rounded-[2.5rem] shadow-inner">
-                <p className="text-[10px] font-black text-slate-600 uppercase tracking-[0.4em] mb-2">Calculated BMR</p>
-                <p className="text-3xl font-black text-emerald-400 tracking-tighter">1,840 <span className="text-sm text-slate-700 font-bold uppercase tracking-widest">Kcal</span></p>
+             <div className="bg-white border border-slate-200 p-8 rounded-[2.5rem] shadow-sm">
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.4em] mb-2">Calculated BMR</p>
+                <p className="text-3xl font-black text-emerald-600 tracking-tighter">1,840 <span className="text-sm text-slate-400 font-bold uppercase tracking-widest">Kcal</span></p>
              </div>
-             <div className="bg-slate-950 border border-slate-800 p-8 rounded-[2.5rem] shadow-inner">
-                <p className="text-[10px] font-black text-slate-600 uppercase tracking-[0.4em] mb-2">Biometric Index</p>
-                <p className="text-3xl font-black text-blue-400 tracking-tighter">{(formData.weight / ((formData.height / 100) ** 2)).toFixed(1)} <span className="text-sm text-slate-700 font-bold uppercase tracking-widest">BMI</span></p>
+             <div className="bg-white border border-slate-200 p-8 rounded-[2.5rem] shadow-sm">
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.4em] mb-2">Biometric Index</p>
+                <p className="text-3xl font-black text-blue-600 tracking-tighter">{(formData.weight / ((formData.height / 100) ** 2)).toFixed(1)} <span className="text-sm text-slate-400 font-bold uppercase tracking-widest">BMI</span></p>
              </div>
           </div>
         </div>
